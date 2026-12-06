@@ -951,10 +951,10 @@
       background: transparent;
       color: var(--ink-muted);
       font-family: var(--font-sans);
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       font-weight: 700;
       line-height: 1;
-      padding: 7px 11px;
+      padding: 6px 9px;
       border-radius: 999px;
       cursor: pointer;
       transition: background-color 0.16s ease, color 0.16s ease;
@@ -980,10 +980,12 @@
   <div class="bg-backdrop" aria-hidden="true"></div>
   <div class="bg-scrim" aria-hidden="true"></div>
 
-  <!-- Selettore lingua IT / EN -->
-  <div class="lang-switch" role="group" aria-label="Lingua / Language">
+  <!-- Selettore lingua IT / EN / FR / DE -->
+  <div class="lang-switch" role="group" aria-label="Lingua / Language / Langue / Sprache">
     <button type="button" class="lang-btn is-active" data-lang-btn="it" aria-pressed="true">IT</button>
     <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+    <button type="button" class="lang-btn" data-lang-btn="fr" aria-pressed="false">FR</button>
+    <button type="button" class="lang-btn" data-lang-btn="de" aria-pressed="false">DE</button>
   </div>
 
   <!-- HERO MOBILE: foto verticale pulita, volti completamente liberi -->
@@ -1453,20 +1455,20 @@
         ceremonyLabel: 'Ceremony',
         ceremonyPlace: 'Church of Rocca Canavese (Turin)',
         ceremonyTime: '4:00 PM',
-        receptionLabel: 'Party & Reception',
-        receptionTime: 'Approx. from 5:30 PM',
+        receptionLabel: 'Reception & Party',
+        receptionTime: 'From around 5:30 PM',
         familyNote: 'Please fill out <strong>just one form per couple or household</strong>.',
         s1Heading: 'Let\'s start with you',
         s1Desc: 'This is just an initial heads-up to help us plan — not your final RSVP yet.',
-        nomeLabel: 'Full Name',
+        nomeLabel: 'Full name',
         nomeHint: 'The person filling out the form for the couple or family',
         nomePh: 'e.g. Marco Rossi',
         presenzaLabel: 'Do you think you\'ll be able to celebrate with us on August 28, 2027?',
-        presenzaYes: 'Yes, barring any surprises we\'ll be there!',
-        presenzaMaybe: 'We\'re not sure yet, we\'ll let you know soon',
-        presenzaNo: 'Unfortunately we already know we won\'t be able to make it',
+        presenzaYes: 'Yes, we plan to be there!',
+        presenzaMaybe: 'We\'re not sure yet — we\'ll let you know soon',
+        presenzaNo: 'Unfortunately, we already know we won\'t be able to make it',
         s2Heading: 'Your party',
-        s2Desc: 'Tell us who will be in your group so we can start estimating seats.',
+        s2Desc: 'Tell us who will be in your party so we can start estimating our guest count.',
         totaleLabel: 'How many people in total will be attending (including you)?',
         altriAdultiLabel: 'Full names of the other adults in your party',
         altriAdultiHint: 'e.g. Giulia Bianchi',
@@ -1476,10 +1478,10 @@
         optYes: 'Yes',
         optUnsure: 'Not sure yet',
         dettagliBambiniLabel: 'Name and age of each child',
-        dettagliBambiniHint: 'Please also note if a high chair is needed (e.g. "Sofia, 4; Luca, 1 — needs high chair")',
+        dettagliBambiniHint: 'Please also note if a high chair is needed (e.g. "Sofia, 4; Luca, 1 — needs a high chair")',
         dettagliBambiniPh: 'Enter name, age, and whether a high chair is needed...',
-        s3Heading: 'Dietary & Travel',
-        s3Desc: 'A few practical details on food requirements and travel.',
+        s3Heading: 'Food & travel',
+        s3Desc: 'A few practical details about dietary needs and travel.',
         allergieLabel: 'Dietary requirements or intolerances',
         allergieHint: 'You can select multiple options (list any specific allergies under "Other")',
         allNessuna: 'None',
@@ -1489,22 +1491,22 @@
         allVegan: 'Vegan',
         allAltro: 'Other',
         dettagliAllergieLabel: 'Details on dietary needs or allergies',
-        dettagliAllergieHint: 'Please specify who it applies to (e.g. "Marco: gluten-free, Giulia: nut allergy")',
+        dettagliAllergieHint: 'Please specify which guest each applies to (e.g. "Marco: gluten-free; Giulia: nut allergy")',
         dettagliAllergiePh: 'Write the details here...',
-        daFuoriLabel: 'Are you traveling from more than 2 hours away from Barbania (Turin)?',
-        daFuoriHint: 'Helps us understand who might need support with local transport',
+        daFuoriLabel: 'Are you traveling more than 2 hours to reach Barbania (Turin)?',
+        daFuoriHint: 'Helps us see who might need help getting around locally',
         daDoveLabel: 'Where are you traveling from?',
         optionalTag: '(optional)',
         daDovePh: 'e.g. London, Zurich, Milan...',
-        mezzoLabel: 'How do you expect to travel?',
+        mezzoLabel: 'How do you plan to travel?',
         mezzoAuto: 'Car',
         mezzoTreno: 'Train',
         mezzoAereo: 'Plane',
         autoLabel: 'Will you have a car available locally?',
         s4Heading: 'Contact details',
         s4Desc: 'How we can reach you with wedding updates and details.',
-        emailLabel: 'Email Address',
-        emailHint: 'We will only use it for wedding updates and details',
+        emailLabel: 'Email address',
+        emailHint: 'We\'ll only use it for wedding updates and details',
         emailPh: 'e.g. marco.rossi@email.com',
         msgLabel: 'A message or a song to get you on the dance floor (optional)',
         msgPh: 'Leave us a note, a question, or the song that will make you dance...',
@@ -1516,18 +1518,18 @@
         btnNext: 'Next →',
         btnSubmit: 'Submit response',
         btnSending: 'Sending...',
-        btnCal: 'Save the date to Calendar',
+        btnCal: 'Save the date to your calendar',
         btnReset: 'Fill out another form',
         cardFooter: 'Elena & Gigi • August 28, 2027',
         stepOf: (cur, tot) => `Step ${cur} of ${tot}`,
         stepNames: {
-          1: 'Early attendance',
+          1: 'Tentative attendance',
           2: 'Your party',
-          3: 'Dietary & Travel',
+          3: 'Food & travel',
           4: 'Contact details',
           5: 'A note for us'
         },
-        errNome: 'Please enter your Full Name.',
+        errNome: 'Please enter your full name.',
         errPresenza: 'Please select one of the attendance options to continue.',
         errTotale: 'Please select how many people will be in your party.',
         errBambini: 'Please indicate whether there will be children in your party.',
@@ -1537,8 +1539,8 @@
         errSubmit: 'Oops, something went wrong while sending. Please try again in a moment.',
         successTitleAbsent: (fn) => `Thank you for letting us know, ${fn}`,
         successTitleAttend: (fn) => `Thank you so much, ${fn}!`,
-        successTextAbsent: 'We\'ll be sorry not to have you there, but thank you for your message. See you soon!',
-        successTextAttend: 'We\'ve recorded your details. We can\'t wait to celebrate together on August 28, 2027!',
+        successTextAbsent: 'We\'re so sorry you won\'t be able to join us, and we really appreciate you letting us know. Hope to see you soon!',
+        successTextAttend: 'We\'ve received your response! We can\'t wait to celebrate with you on August 28, 2027!',
         sumName: 'Name',
         sumAttendance: 'Attendance',
         sumTotal: 'Total guests',
@@ -1546,16 +1548,16 @@
         sumDiet: 'Dietary needs',
         sumFar: 'Distance > 2 hours',
         sumFrom: 'Traveling from',
-        sumTransport: 'Transport',
-        sumCar: 'Car locally',
+        sumTransport: 'Travel method',
+        sumCar: 'Local car',
         sumEmail: 'Email',
-        icsSummary: 'Elena & Gigi Wedding',
-        icsDesc: 'Ceremony at 4:00 PM at the Church of Rocca Canavese (Turin, Italy). Reception approx. from 5:30 PM at Cascina Margherita, Barbania (Turin, Italy).',
+        icsSummary: 'Elena & Gigi\'s Wedding',
+        icsDesc: 'Ceremony at 4:00 PM at the Church of Rocca Canavese (Turin, Italy). Reception from around 5:30 PM at Cascina Margherita, Barbania (Turin, Italy).',
         icsFile: 'Elena-and-Gigi-Wedding-August-28-2027.ics',
         valMap: {
-          'Sì, salvo imprevisti ci saremo!': 'Yes, barring any surprises we\'ll be there!',
-          'Non lo sappiamo ancora con certezza, vi faremo sapere presto': 'We\'re not sure yet, we\'ll let you know soon',
-          'Purtroppo sappiamo già che non potremo esserci': 'Unfortunately we already know we won\'t be able to make it',
+          'Sì, salvo imprevisti ci saremo!': 'Yes, we plan to be there!',
+          'Non lo sappiamo ancora con certezza, vi faremo sapere presto': 'We\'re not sure yet — we\'ll let you know soon',
+          'Purtroppo sappiamo già che non potremo esserci': 'Unfortunately, we already know we won\'t be able to make it',
           'Sì': 'Yes',
           'No': 'No',
           'Non so ancora': 'Not sure yet',
@@ -1569,9 +1571,264 @@
           'Treno': 'Train',
           'Aereo': 'Plane'
         }
+      },
+      fr: {
+        pageTitle: 'Save the Date — Elena & Gigi | 28 août 2027',
+        dateShort: '28 août 2027',
+        heroCta: 'Remplir le Save the Date',
+        cardKicker: 'Nous nous marions • 28 août 2027',
+        cardTitle: 'Venez célébrer avec nous !',
+        cardSubtitle: 'Ceci est un premier Save the Date pour commencer à nous organiser. <strong>Merci de nous répondre dès que possible.</strong>',
+        ceremonyLabel: 'Cérémonie',
+        ceremonyPlace: 'Église de Rocca Canavese (Turin)',
+        ceremonyTime: '16h00',
+        receptionLabel: 'Réception & Fête',
+        receptionTime: 'À partir de 17h30 environ',
+        familyNote: 'Merci de remplir <strong>un seul formulaire par couple ou par famille</strong>.',
+        s1Heading: 'Commençons par vous',
+        s1Desc: 'Il s\'agit simplement d\'une première indication pour nous aider à organiser la journée, pas encore de votre confirmation définitive.',
+        nomeLabel: 'Prénom et nom',
+        nomeHint: 'La personne qui remplit le formulaire pour le couple ou la famille',
+        nomePh: 'Ex. Camille Dupont',
+        presenzaLabel: 'Pensez-vous pouvoir être des nôtres le 28 août 2027 ?',
+        presenzaYes: 'Oui, sauf imprévu, nous serons là !',
+        presenzaMaybe: 'Nous ne savons pas encore avec certitude, nous vous tiendrons vite au courant',
+        presenzaNo: 'Malheureusement, nous savons déjà que nous ne pourrons pas venir',
+        s2Heading: 'Votre groupe',
+        s2Desc: 'Dites-nous qui vous accompagnera afin que nous puissions estimer le nombre d\'invités.',
+        totaleLabel: 'Combien de personnes serez-vous au total (vous compris) ?',
+        altriAdultiLabel: 'Prénoms et noms des autres adultes du groupe',
+        altriAdultiHint: 'Ex. Lucas Martin',
+        altriAdultiPh: 'Indiquez ici les prénoms et noms des autres adultes...',
+        bambiniLabel: 'Y aura-t-il des enfants dans votre groupe ?',
+        optNo: 'Non',
+        optYes: 'Oui',
+        optUnsure: 'Nous ne savons pas encore',
+        dettagliBambiniLabel: 'Prénom et âge de chaque enfant',
+        dettagliBambiniHint: 'Précisez aussi si une chaise haute est nécessaire (ex. « Sofia, 4 ans ; Luca, 1 an — besoin d\'une chaise haute »)',
+        dettagliBambiniPh: 'Indiquez le prénom, l\'âge et si une chaise haute est nécessaire...',
+        s3Heading: 'Alimentation et logistique',
+        s3Desc: 'Quelques informations pratiques sur vos régimes alimentaires et vos déplacements.',
+        allergieLabel: 'Régimes alimentaires ou intolérances',
+        allergieHint: 'Vous pouvez sélectionner plusieurs options (précisez toute allergie particulière dans « Autre »)',
+        allNessuna: 'Aucune',
+        allCeliachia: 'Maladie cœliaque / Sans gluten',
+        allLattosio: 'Intolérance au lactose',
+        allVeg: 'Végétarien',
+        allVegan: 'Végan',
+        allAltro: 'Autre',
+        dettagliAllergieLabel: 'Précisions sur les régimes alimentaires ou les allergies',
+        dettagliAllergieHint: 'Précisez pour qui (ex. « Camille : sans gluten, Lucas : allergie aux noix »)',
+        dettagliAllergiePh: 'Indiquez vos précisions ici...',
+        daFuoriLabel: 'Votre trajet jusqu\'à Barbania (Turin) dépasse-t-il 2 heures ?',
+        daFuoriHint: 'Cela nous permet de savoir qui pourrait avoir besoin d\'aide pour les déplacements sur place',
+        daDoveLabel: 'D\'où venez-vous ?',
+        optionalTag: '(facultatif)',
+        daDovePh: 'Ex. Paris, Lyon, Genève...',
+        mezzoLabel: 'Par quel moyen de transport pensez-vous venir ?',
+        mezzoAuto: 'Voiture',
+        mezzoTreno: 'Train',
+        mezzoAereo: 'Avion',
+        autoLabel: 'Aurez-vous une voiture sur place ?',
+        s4Heading: 'Coordonnées',
+        s4Desc: 'Comment vous contacter pour les prochaines informations sur le mariage.',
+        emailLabel: 'Adresse e-mail',
+        emailHint: 'Nous l\'utiliserons uniquement pour vous envoyer les informations liées au mariage',
+        emailPh: 'Ex. camille.dupont@email.fr',
+        msgLabel: 'Un petit mot ou une chanson pour nous faire danser (facultatif)',
+        msgPh: 'Laissez-nous un message, une question ou le titre qui vous fera danser...',
+        s5Heading: 'Vous allez nous manquer !',
+        s5Desc: 'Merci beaucoup de nous avoir prévenus dès maintenant. Si vous souhaitez nous laisser un petit mot, vous pouvez l\'écrire ci-dessous.',
+        msgAbsentLabel: 'Un petit mot pour Elena & Gigi (facultatif)',
+        msgAbsentPh: 'Écrivez-nous un message...',
+        btnPrev: '← Retour',
+        btnNext: 'Suivant →',
+        btnSubmit: 'Envoyer la réponse',
+        btnSending: 'Envoi en cours...',
+        btnCal: 'Ajouter la date au calendrier',
+        btnReset: 'Remplir un autre formulaire',
+        cardFooter: 'Elena & Gigi • 28 août 2027',
+        stepOf: (cur, tot) => `Étape ${cur} sur ${tot}`,
+        stepNames: {
+          1: 'Votre présence',
+          2: 'Votre groupe',
+          3: 'Alimentation & logistique',
+          4: 'Coordonnées',
+          5: 'Un petit mot pour nous'
+        },
+        errNome: 'Veuillez indiquer votre prénom et votre nom.',
+        errPresenza: 'Veuillez sélectionner une option de participation pour continuer.',
+        errTotale: 'Veuillez indiquer le nombre total de personnes dans votre groupe.',
+        errBambini: 'Veuillez indiquer s\'il y aura des enfants dans votre groupe.',
+        errAllergie: 'Veuillez sélectionner « Aucune » ou indiquer vos intolérances / régimes alimentaires.',
+        errDaFuori: 'Veuillez indiquer si votre trajet jusqu\'à Barbania dépasse 2 heures.',
+        errEmail: 'Veuillez saisir une adresse e-mail valide pour recevoir les prochaines informations.',
+        errSubmit: 'Oups, une erreur s\'est produite lors de l\'envoi. Veuillez réessayer dans un instant.',
+        successTitleAbsent: (fn) => `Merci de nous avoir prévenus, ${fn}`,
+        successTitleAttend: (fn) => `Merci beaucoup, ${fn} !`,
+        successTextAbsent: 'Nous serons tristes de ne pas vous avoir parmi nous, mais merci de tout cœur pour votre réponse. À très vite !',
+        successTextAttend: 'Nous avons bien enregistré vos informations. Nous avons tellement hâte de célébrer ce jour avec vous le 28 août 2027 !',
+        sumName: 'Nom',
+        sumAttendance: 'Participation',
+        sumTotal: 'Nombre de personnes',
+        sumKids: 'Enfants',
+        sumDiet: 'Allergies / régimes',
+        sumFar: 'Trajet > 2 heures',
+        sumFrom: 'Provenance',
+        sumTransport: 'Transport',
+        sumCar: 'Voiture sur place',
+        sumEmail: 'E-mail',
+        icsSummary: 'Mariage d\'Elena & Gigi',
+        icsDesc: 'Cérémonie à 16h00 à l\'église de Rocca Canavese (Turin, Italie). Réception à partir de 17h30 environ à la Cascina Margherita, Barbania (Turin, Italie).',
+        icsFile: 'Mariage-Elena-et-Gigi-28-Aout-2027.ics',
+        valMap: {
+          'Sì, salvo imprevisti ci saremo!': 'Oui, sauf imprévu, nous serons là !',
+          'Non lo sappiamo ancora con certezza, vi faremo sapere presto': 'Nous ne savons pas encore avec certitude, nous vous tiendrons vite au courant',
+          'Purtroppo sappiamo già che non potremo esserci': 'Malheureusement, nous savons déjà que nous ne pourrons pas venir',
+          'Sì': 'Oui',
+          'No': 'Non',
+          'Non so ancora': 'Nous ne savons pas encore',
+          'Nessuna': 'Aucune',
+          'Celiachia / Senza glutine': 'Maladie cœliaque / Sans gluten',
+          'Intolleranza al lattosio': 'Intolérance au lactose',
+          'Vegetariano': 'Végétarien',
+          'Vegano': 'Végan',
+          'Altro': 'Autre',
+          'Auto': 'Voiture',
+          'Treno': 'Train',
+          'Aereo': 'Avion'
+        }
+      },
+      de: {
+        pageTitle: 'Save the Date — Elena & Gigi | 28. August 2027',
+        dateShort: '28. August 2027',
+        heroCta: 'Save the Date ausfüllen',
+        cardKicker: 'Wir heiraten • 28. August 2027',
+        cardTitle: 'Feiert mit uns!',
+        cardSubtitle: 'Das ist ein erstes Save the Date, damit wir mit der Planung starten können. <strong>Bitte antwortet uns so bald wie möglich.</strong>',
+        ceremonyLabel: 'Trauung',
+        ceremonyPlace: 'Kirche von Rocca Canavese (Turin)',
+        ceremonyTime: '16:00 Uhr',
+        receptionLabel: 'Empfang & Feier',
+        receptionTime: 'Voraussichtlich ab 17:30 Uhr',
+        familyNote: 'Bitte füllt <strong>nur ein Formular pro Paar oder Familie</strong> aus.',
+        s1Heading: 'Fangen wir mit euch an',
+        s1Desc: 'Das ist erst eine vorläufige Rückmeldung für unsere Planung – noch keine endgültige Zusage.',
+        nomeLabel: 'Vor- und Nachname',
+        nomeHint: 'Die Person, die das Formular für das Paar oder die Familie ausfüllt',
+        nomePh: 'z. B. Lukas Müller',
+        presenzaLabel: 'Glaubt ihr, dass ihr am 28. August 2027 mit uns feiern könnt?',
+        presenzaYes: 'Ja, wenn nichts dazwischenkommt, sind wir dabei!',
+        presenzaMaybe: 'Wir wissen es noch nicht sicher und melden uns bald',
+        presenzaNo: 'Leider wissen wir schon, dass wir nicht kommen können',
+        s2Heading: 'Wer kommt mit?',
+        s2Desc: 'Verratet uns, wer zu eurer Gruppe gehört, damit wir die Plätze grob planen können.',
+        totaleLabel: 'Wie viele Personen seid ihr insgesamt (bitte alle mitzählen)?',
+        altriAdultiLabel: 'Vor- und Nachnamen der weiteren Erwachsenen',
+        altriAdultiHint: 'z. B. Anna Schmidt',
+        altriAdultiPh: 'Hier die Namen der weiteren Erwachsenen eintragen...',
+        bambiniLabel: 'Bringt ihr Kinder mit?',
+        optNo: 'Nein',
+        optYes: 'Ja',
+        optUnsure: 'Noch nicht sicher',
+        dettagliBambiniLabel: 'Name und Alter jedes Kindes',
+        dettagliBambiniHint: 'Bitte gebt auch an, ob ein Hochstuhl benötigt wird (z. B. „Sofia, 4 Jahre; Luca, 1 Jahr – Hochstuhl nötig“)',
+        dettagliBambiniPh: 'Name, Alter und ob ein Hochstuhl gebraucht wird...',
+        s3Heading: 'Essen und Anreise',
+        s3Desc: 'Ein paar praktische Infos zu Essenswünschen und eurer Anreise.',
+        allergieLabel: 'Ernährungsweisen oder Unverträglichkeiten',
+        allergieHint: 'Mehrfachauswahl möglich (spezielle Allergien bitte unter „Sonstiges“ angeben)',
+        allNessuna: 'Keine',
+        allCeliachia: 'Zöliakie / Glutenfrei',
+        allLattosio: 'Laktoseintoleranz',
+        allVeg: 'Vegetarisch',
+        allVegan: 'Vegan',
+        allAltro: 'Sonstiges',
+        dettagliAllergieLabel: 'Details zu Essenswünschen oder Allergien',
+        dettagliAllergieHint: 'Bitte gebt an, wen es betrifft (z. B. „Lukas: glutenfrei, Anna: Nussallergie“)',
+        dettagliAllergiePh: 'Hier Details eintragen...',
+        daFuoriLabel: 'Habt ihr eine Anreise von mehr als 2 Stunden nach Barbania (Turin)?',
+        daFuoriHint: 'Das hilft uns einzuschätzen, wer vor Ort eventuell Unterstützung bei den Fahrten braucht',
+        daDoveLabel: 'Woher reist ihr an?',
+        optionalTag: '(optional)',
+        daDovePh: 'z. B. Zürich, München, Berlin...',
+        mezzoLabel: 'Wie reist ihr voraussichtlich an?',
+        mezzoAuto: 'Auto',
+        mezzoTreno: 'Zug',
+        mezzoAereo: 'Flugzeug',
+        autoLabel: 'Habt ihr vor Ort ein Auto zur Verfügung?',
+        s4Heading: 'Kontakt',
+        s4Desc: 'Wie wir euch für Updates und weitere Details zur Hochzeit erreichen können.',
+        emailLabel: 'E-Mail-Adresse',
+        emailHint: 'Wir nutzen sie ausschließlich für Updates und Infos rund um unsere Hochzeit',
+        emailPh: 'z. B. lukas.mueller@email.de',
+        msgLabel: 'Eine Nachricht oder ein Song für die Tanzfläche (optional)',
+        msgPh: 'Schreibt uns einen Gruß, eine Frage oder euren Lieblingssong zum Tanzen...',
+        s5Heading: 'Schade, dass ihr nicht dabei sein könnt!',
+        s5Desc: 'Vielen Dank, dass ihr uns sofort Bescheid gebt. Wenn ihr uns noch einen Gruß hinterlassen möchtet, könnt ihr ihn gerne unten eintragen.',
+        msgAbsentLabel: 'Ein Gruß für Elena & Gigi (optional)',
+        msgAbsentPh: 'Schreibt uns ein paar Zeilen...',
+        btnPrev: '← Zurück',
+        btnNext: 'Weiter →',
+        btnSubmit: 'Antwort absenden',
+        btnSending: 'Wird gesendet...',
+        btnCal: 'Datum im Kalender speichern',
+        btnReset: 'Weiteres Formular ausfüllen',
+        cardFooter: 'Elena & Gigi • 28. August 2027',
+        stepOf: (cur, tot) => `Schritt ${cur} von ${tot}`,
+        stepNames: {
+          1: 'Vorläufige Rückmeldung',
+          2: 'Familie & Begleitung',
+          3: 'Essen & Anreise',
+          4: 'Kontakt',
+          5: 'Ein Gruß für uns'
+        },
+        errNome: 'Bitte gebt einen Vor- und Nachnamen ein.',
+        errPresenza: 'Bitte wählt eine Option zur Teilnahme aus, um fortzufahren.',
+        errTotale: 'Bitte wählt aus, wie viele Personen ihr insgesamt seid.',
+        errBambini: 'Bitte gebt an, ob Kinder dabei sein werden.',
+        errAllergie: 'Bitte wählt „Keine“ oder zutreffende Ernährungsweisen aus.',
+        errDaFuori: 'Bitte gebt an, ob eure Anreise länger als 2 Stunden dauert.',
+        errEmail: 'Bitte gebt eine gültige E-Mail-Adresse für Updates ein.',
+        errSubmit: 'Ups, beim Senden ist etwas schiefgelaufen. Bitte versucht es gleich noch einmal.',
+        successTitleAbsent: (fn) => `Danke fürs Bescheidgeben, ${fn}`,
+        successTitleAttend: (fn) => `Vielen Dank, ${fn}!`,
+        successTextAbsent: 'Wir finden es schade, dass ihr nicht dabei sein könnt, aber danke von Herzen für eure Nachricht. Bis bald!',
+        successTextAttend: 'Wir haben eure Angaben gespeichert. Wir freuen uns riesig darauf, am 28. August 2027 mit euch zu feiern!',
+        sumName: 'Name',
+        sumAttendance: 'Teilnahme',
+        sumTotal: 'Personen gesamt',
+        sumKids: 'Kinder',
+        sumDiet: 'Essen / Allergien',
+        sumFar: 'Anreise > 2 Std.',
+        sumFrom: 'Anreise aus',
+        sumTransport: 'Verkehrsmittel',
+        sumCar: 'Auto vor Ort',
+        sumEmail: 'E-Mail',
+        icsSummary: 'Hochzeit Elena & Gigi',
+        icsDesc: 'Trauung um 16:00 Uhr in der Kirche von Rocca Canavese (Turin, Italien). Empfang und Feier voraussichtlich ab 17:30 Uhr in der Cascina Margherita, Barbania (Turin, Italien).',
+        icsFile: 'Hochzeit-Elena-und-Gigi-28-August-2027.ics',
+        valMap: {
+          'Sì, salvo imprevisti ci saremo!': 'Ja, wenn nichts dazwischenkommt, sind wir dabei!',
+          'Non lo sappiamo ancora con certezza, vi faremo sapere presto': 'Wir wissen es noch nicht sicher und melden uns bald',
+          'Purtroppo sappiamo già che non potremo esserci': 'Leider wissen wir schon, dass wir nicht kommen können',
+          'Sì': 'Ja',
+          'No': 'Nein',
+          'Non so ancora': 'Noch nicht sicher',
+          'Nessuna': 'Keine',
+          'Celiachia / Senza glutine': 'Zöliakie / Glutenfrei',
+          'Intolleranza al lattosio': 'Laktoseintoleranz',
+          'Vegetariano': 'Vegetarisch',
+          'Vegano': 'Vegan',
+          'Altro': 'Sonstiges',
+          'Auto': 'Auto',
+          'Treno': 'Zug',
+          'Aereo': 'Flugzeug'
+        }
       }
     };
 
+    const SUPPORTED_LANGS = ['it', 'en', 'fr', 'de'];
     let currentLang = 'it';
     let lastSubmittedPayload = null;
 
@@ -1581,7 +1838,7 @@
 
     function translateStoredValue(val) {
       if (!val || currentLang === 'it') return val;
-      const map = I18N.en.valMap;
+      const map = I18N[currentLang].valMap || {};
       if (map[val]) return map[val];
       return val.split(', ').map((part) => map[part] || part).join(', ');
     }
@@ -1589,10 +1846,10 @@
     function detectInitialLang() {
       const params = new URLSearchParams(window.location.search);
       const fromUrl = params.get('lang');
-      if (fromUrl === 'en' || fromUrl === 'it') return fromUrl;
+      if (SUPPORTED_LANGS.includes(fromUrl)) return fromUrl;
       try {
         const saved = localStorage.getItem('elenaGigiLang');
-        if (saved === 'en' || saved === 'it') return saved;
+        if (SUPPORTED_LANGS.includes(saved)) return saved;
       } catch (_) {}
       return 'it';
     }
@@ -1612,7 +1869,7 @@
     let currentStep = 1;
 
     function applyLanguage(lang, updateUrl) {
-      currentLang = lang === 'en' ? 'en' : 'it';
+      currentLang = SUPPORTED_LANGS.includes(lang) ? lang : 'it';
       const dict = I18N[currentLang];
       document.documentElement.lang = currentLang;
       document.title = dict.pageTitle;
@@ -1644,8 +1901,8 @@
 
       if (updateUrl && window.history && window.history.replaceState) {
         const url = new URL(window.location.href);
-        if (currentLang === 'en') url.searchParams.set('lang', 'en');
-        else url.searchParams.delete('lang');
+        if (currentLang === 'it') url.searchParams.delete('lang');
+        else url.searchParams.set('lang', currentLang);
         window.history.replaceState({}, '', url.toString());
       }
 
