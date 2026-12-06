@@ -928,6 +928,43 @@
       color: var(--ink-muted);
     }
 
+    /* Selettore lingua IT / EN */
+    .lang-switch {
+      position: fixed;
+      top: max(14px, env(safe-area-inset-top));
+      right: 16px;
+      z-index: 90;
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      border-radius: 999px;
+      background: rgba(252, 248, 243, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(84, 51, 49, 0.22);
+      box-shadow: 0 8px 24px rgba(18, 34, 46, 0.2);
+    }
+
+    .lang-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 700;
+      line-height: 1;
+      padding: 7px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .lang-btn.is-active {
+      background: var(--lake-deep);
+      color: #FFFFFF;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after {
@@ -943,18 +980,24 @@
   <div class="bg-backdrop" aria-hidden="true"></div>
   <div class="bg-scrim" aria-hidden="true"></div>
 
+  <!-- Selettore lingua IT / EN -->
+  <div class="lang-switch" role="group" aria-label="Lingua / Language">
+    <button type="button" class="lang-btn is-active" data-lang-btn="it" aria-pressed="true">IT</button>
+    <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+  </div>
+
   <!-- HERO MOBILE: foto verticale pulita, volti completamente liberi -->
   <header class="mobile-hero">
     <div class="hero-top">
       <div class="eyebrow">Save the Date</div>
       <h1 class="couple-names">Elena <span class="amp">&amp;</span> Gigi</h1>
-      <p class="hero-date">28 Agosto 2027</p>
+      <p class="hero-date" data-i18n="dateShort">28 Agosto 2027</p>
       <p style="margin-top:8px;font-size:0.82rem;letter-spacing:0.06em;color:rgba(255,250,244,0.95);">Rocca Canavese (TO) &bull; Cascina Margherita, Barbania (TO)</p>
     </div>
 
     <div class="hero-bottom">
       <a href="#modulo" class="hero-cta">
-        Compila il Save the Date
+        <span data-i18n="heroCta">Compila il Save the Date</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
       </a>
     </div>
@@ -969,7 +1012,7 @@
         <div class="portrait-overlay-top">
           <div class="eyebrow">Save the Date</div>
           <div class="couple-names">Elena <span class="amp">&amp;</span> Gigi</div>
-          <div class="hero-date">28 Agosto 2027</div>
+          <div class="hero-date" data-i18n="dateShort">28 Agosto 2027</div>
         </div>
         <div class="portrait-overlay-bottom">
           Rocca Canavese (TO) &bull; Barbania (TO)
@@ -980,9 +1023,9 @@
     <!-- Card Form -->
     <section class="form-card" aria-label="Modulo Save the Date">
       <div class="card-header">
-        <div class="card-kicker">Ci sposiamo • 28 Agosto 2027</div>
-        <h2 class="card-title">Festeggia con noi!</h2>
-        <p class="card-subtitle">
+        <div class="card-kicker" data-i18n="cardKicker">Ci sposiamo • 28 Agosto 2027</div>
+        <h2 class="card-title" data-i18n="cardTitle">Festeggia con noi!</h2>
+        <p class="card-subtitle" data-i18n-html="cardSubtitle">
           Questo è un primo Save the Date per iniziare a organizzarci.
           <strong>Ti chiediamo di rispondere il prima possibile.</strong>
         </p>
@@ -993,9 +1036,9 @@
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="M10 4h4"/><path d="m4 22 2-9 6-5 6 5 2 9"/><path d="M9 22v-5a3 3 0 0 1 6 0v5"/></svg>
             </div>
             <div>
-              <div class="schedule-label">Cerimonia</div>
-              <div class="schedule-place">Chiesa di Rocca Canavese (TO)</div>
-              <div class="schedule-time">Ore 16:00</div>
+              <div class="schedule-label" data-i18n="ceremonyLabel">Cerimonia</div>
+              <div class="schedule-place" data-i18n="ceremonyPlace">Chiesa di Rocca Canavese (TO)</div>
+              <div class="schedule-time" data-i18n="ceremonyTime">Ore 16:00</div>
             </div>
           </div>
 
@@ -1004,16 +1047,16 @@
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22h8"/><path d="M7 10h10"/><path d="M12 15v7"/><path d="M12 15a5 5 0 0 0 5-5c0-2-.5-4-2-8H9c-1.5 4-2 6-2 8a5 5 0 0 0 5 5Z"/></svg>
             </div>
             <div>
-              <div class="schedule-label">Festa &amp; Ricevimento</div>
+              <div class="schedule-label" data-i18n="receptionLabel">Festa &amp; Ricevimento</div>
               <div class="schedule-place">Cascina Margherita, Barbania (TO)</div>
-              <div class="schedule-time">Indicativamente dalle 17:30</div>
+              <div class="schedule-time" data-i18n="receptionTime">Indicativamente dalle 17:30</div>
             </div>
           </div>
         </div>
 
         <div class="family-note">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
-          <span>Compila <strong>un solo modulo per coppia o nucleo familiare</strong>.</span>
+          <span data-i18n-html="familyNote">Compila <strong>un solo modulo per coppia o nucleo familiare</strong>.</span>
         </div>
       </div>
 
@@ -1034,32 +1077,32 @@
                PASSO 1: Chi compila & Presenza indicativa
                ======================================================= -->
           <div class="step active" data-step="1">
-            <h3 class="step-heading">Iniziamo da te</h3>
-            <p class="step-desc">È solo una prima indicazione per aiutarci a organizzare al meglio, non ancora la conferma definitiva.</p>
+            <h3 class="step-heading" data-i18n="s1Heading">Iniziamo da te</h3>
+            <p class="step-desc" data-i18n="s1Desc">È solo una prima indicazione per aiutarci a organizzare al meglio, non ancora la conferma definitiva.</p>
 
             <div class="field">
-              <label class="field-label" for="nome">Nome e Cognome <span class="req">*</span></label>
-              <span class="field-hint">Chi sta compilando il modulo per la coppia o la famiglia</span>
-              <input type="text" id="nome" name="nome" placeholder="Es. Marco Rossi" autocomplete="name" required />
+              <label class="field-label" for="nome"><span data-i18n="nomeLabel">Nome e Cognome</span> <span class="req">*</span></label>
+              <span class="field-hint" data-i18n="nomeHint">Chi sta compilando il modulo per la coppia o la famiglia</span>
+              <input type="text" id="nome" name="nome" placeholder="Es. Marco Rossi" data-i18n-placeholder="nomePh" autocomplete="name" required />
             </div>
 
             <div class="field">
-              <span class="field-label">Pensi di riuscire a festeggiare con noi il 28 agosto 2027? <span class="req">*</span></span>
+              <span class="field-label"><span data-i18n="presenzaLabel">Pensi di riuscire a festeggiare con noi il 28 agosto 2027?</span> <span class="req">*</span></span>
               <div class="choice-list" data-radio-group="presenza">
                 <label class="choice-card">
                   <input type="radio" name="presenza" value="Sì, salvo imprevisti ci saremo!" required />
                   <span class="choice-dot"></span>
-                  <span class="choice-text">Sì, salvo imprevisti ci saremo!</span>
+                  <span class="choice-text" data-i18n="presenzaYes">Sì, salvo imprevisti ci saremo!</span>
                 </label>
                 <label class="choice-card">
                   <input type="radio" name="presenza" value="Non lo sappiamo ancora con certezza, vi faremo sapere presto" />
                   <span class="choice-dot"></span>
-                  <span class="choice-text">Non lo sappiamo ancora con certezza, vi faremo sapere presto</span>
+                  <span class="choice-text" data-i18n="presenzaMaybe">Non lo sappiamo ancora con certezza, vi faremo sapere presto</span>
                 </label>
                 <label class="choice-card">
                   <input type="radio" name="presenza" value="Purtroppo sappiamo già che non potremo esserci" />
                   <span class="choice-dot"></span>
-                  <span class="choice-text">Purtroppo sappiamo già che non potremo esserci</span>
+                  <span class="choice-text" data-i18n="presenzaNo">Purtroppo sappiamo già che non potremo esserci</span>
                 </label>
               </div>
             </div>
@@ -1069,11 +1112,11 @@
                PASSO 2: Nucleo familiare e bambini
                ======================================================= -->
           <div class="step" data-step="2">
-            <h3 class="step-heading">Il tuo nucleo familiare</h3>
-            <p class="step-desc">Raccontaci chi farà parte del tuo gruppo, così iniziamo a stimare i posti.</p>
+            <h3 class="step-heading" data-i18n="s2Heading">Il tuo nucleo familiare</h3>
+            <p class="step-desc" data-i18n="s2Desc">Raccontaci chi farà parte del tuo gruppo, così iniziamo a stimare i posti.</p>
 
             <div class="field">
-              <span class="field-label">Quante persone in totale sarete (incluso te)? <span class="req">*</span></span>
+              <span class="field-label"><span data-i18n="totaleLabel">Quante persone in totale sarete (incluso te)?</span> <span class="req">*</span></span>
               <div class="count-pills" data-radio-group="totalePersone">
                 <label class="count-pill"><input type="radio" name="totalePersone" value="1" />1</label>
                 <label class="count-pill"><input type="radio" name="totalePersone" value="2" />2</label>
@@ -1086,32 +1129,32 @@
 
             <div class="conditional-box" id="altriAdultiBox">
               <div class="field">
-                <label class="field-label" for="altriAdulti">Nomi e cognomi degli altri adulti del nucleo</label>
-                <span class="field-hint">Es. Giulia Bianchi</span>
-                <textarea id="altriAdulti" name="altriAdulti" rows="2" placeholder="Scrivi qui i nomi degli altri adulti..."></textarea>
+                <label class="field-label" for="altriAdulti" data-i18n="altriAdultiLabel">Nomi e cognomi degli altri adulti del nucleo</label>
+                <span class="field-hint" data-i18n="altriAdultiHint">Es. Giulia Bianchi</span>
+                <textarea id="altriAdulti" name="altriAdulti" rows="2" placeholder="Scrivi qui i nomi degli altri adulti..." data-i18n-placeholder="altriAdultiPh"></textarea>
               </div>
             </div>
 
             <div class="field" style="margin-top:18px">
-              <span class="field-label">Ci saranno bambini nel tuo nucleo familiare? <span class="req">*</span></span>
+              <span class="field-label"><span data-i18n="bambiniLabel">Ci saranno bambini nel tuo nucleo familiare?</span> <span class="req">*</span></span>
               <div class="segmented" data-radio-group="bambini">
                 <label class="choice-card">
                   <input type="radio" name="bambini" value="No" />
                   <span class="choice-dot"></span>
-                  <span class="choice-text">No</span>
+                  <span class="choice-text" data-i18n="optNo">No</span>
                 </label>
                 <label class="choice-card">
                   <input type="radio" name="bambini" value="Sì" />
                   <span class="choice-dot"></span>
-                  <span class="choice-text">Sì</span>
+                  <span class="choice-text" data-i18n="optYes">Sì</span>
                 </label>
               </div>
 
               <div class="conditional-box" id="dettagliBambiniBox">
                 <div class="field">
-                  <label class="field-label" for="dettagliBambini">Nome ed età di ciascun bambino</label>
-                  <span class="field-hint">Specifica anche se è necessario il seggiolone (es. "Sofia, 4 anni; Luca, 1 anno — serve seggiolone")</span>
-                  <textarea id="dettagliBambini" name="dettagliBambini" rows="2" placeholder="Indica nome, età ed eventuale necessità di seggiolone..."></textarea>
+                  <label class="field-label" for="dettagliBambini" data-i18n="dettagliBambiniLabel">Nome ed età di ciascun bambino</label>
+                  <span class="field-hint" data-i18n="dettagliBambiniHint">Specifica anche se è necessario il seggiolone (es. "Sofia, 4 anni; Luca, 1 anno — serve seggiolone")</span>
+                  <textarea id="dettagliBambini" name="dettagliBambini" rows="2" placeholder="Indica nome, età ed eventuale necessità di seggiolone..." data-i18n-placeholder="dettagliBambiniPh"></textarea>
                 </div>
               </div>
             </div>
@@ -1121,68 +1164,68 @@
                PASSO 3: Alimentazione e Logistica
                ======================================================= -->
           <div class="step" data-step="3">
-            <h3 class="step-heading">Alimentazione e Logistica</h3>
-            <p class="step-desc">Qualche informazione pratica su esigenze alimentari e spostamenti.</p>
+            <h3 class="step-heading" data-i18n="s3Heading">Alimentazione e Logistica</h3>
+            <p class="step-desc" data-i18n="s3Desc">Qualche informazione pratica su esigenze alimentari e spostamenti.</p>
 
             <div class="field">
-              <span class="field-label">Esigenze alimentari o intolleranze <span class="req">*</span></span>
-              <span class="field-hint">Puoi selezionare più opzioni (eventuali allergie specifiche in "Altro")</span>
+              <span class="field-label"><span data-i18n="allergieLabel">Esigenze alimentari o intolleranze</span> <span class="req">*</span></span>
+              <span class="field-hint" data-i18n="allergieHint">Puoi selezionare più opzioni (eventuali allergie specifiche in "Altro")</span>
               <div class="chip-grid" id="allergieGroup">
-                <label class="chip"><input type="checkbox" name="allergie" value="Nessuna" />Nessuna</label>
-                <label class="chip"><input type="checkbox" name="allergie" value="Celiachia / Senza glutine" />Celiachia / Senza glutine</label>
-                <label class="chip"><input type="checkbox" name="allergie" value="Intolleranza al lattosio" />Intolleranza al lattosio</label>
-                <label class="chip"><input type="checkbox" name="allergie" value="Vegetariano" />Vegetariano</label>
-                <label class="chip"><input type="checkbox" name="allergie" value="Vegano" />Vegano</label>
-                <label class="chip"><input type="checkbox" name="allergie" value="Altro" />Altro</label>
+                <label class="chip"><input type="checkbox" name="allergie" value="Nessuna" /><span data-i18n="allNessuna">Nessuna</span></label>
+                <label class="chip"><input type="checkbox" name="allergie" value="Celiachia / Senza glutine" /><span data-i18n="allCeliachia">Celiachia / Senza glutine</span></label>
+                <label class="chip"><input type="checkbox" name="allergie" value="Intolleranza al lattosio" /><span data-i18n="allLattosio">Intolleranza al lattosio</span></label>
+                <label class="chip"><input type="checkbox" name="allergie" value="Vegetariano" /><span data-i18n="allVeg">Vegetariano</span></label>
+                <label class="chip"><input type="checkbox" name="allergie" value="Vegano" /><span data-i18n="allVegan">Vegano</span></label>
+                <label class="chip"><input type="checkbox" name="allergie" value="Altro" /><span data-i18n="allAltro">Altro</span></label>
               </div>
 
               <div class="conditional-box" id="dettagliAllergieBox">
                 <div class="field">
-                  <label class="field-label" for="dettagliAllergie">Dettagli su esigenze alimentari o allergie</label>
-                  <span class="field-hint">Specifica a chi si riferisce (es. "Marco: celiaco, Giulia: allergia alle noci")</span>
-                  <textarea id="dettagliAllergie" name="dettagliAllergie" rows="2" placeholder="Scrivi qui i dettagli..."></textarea>
+                  <label class="field-label" for="dettagliAllergie" data-i18n="dettagliAllergieLabel">Dettagli su esigenze alimentari o allergie</label>
+                  <span class="field-hint" data-i18n="dettagliAllergieHint">Specifica a chi si riferisce (es. "Marco: celiaco, Giulia: allergia alle noci")</span>
+                  <textarea id="dettagliAllergie" name="dettagliAllergie" rows="2" placeholder="Scrivi qui i dettagli..." data-i18n-placeholder="dettagliAllergiePh"></textarea>
                 </div>
               </div>
             </div>
 
             <div class="field" style="margin-top:20px">
-              <span class="field-label">Arrivi da più di 2 ore di distanza da Barbania (TO)? <span class="req">*</span></span>
-              <span class="field-hint">Ci aiuta a capire chi potrebbe aver bisogno di supporto per gli spostamenti</span>
+              <span class="field-label"><span data-i18n="daFuoriLabel">Arrivi da più di 2 ore di distanza da Barbania (TO)?</span> <span class="req">*</span></span>
+              <span class="field-hint" data-i18n="daFuoriHint">Ci aiuta a capire chi potrebbe aver bisogno di supporto per gli spostamenti</span>
               <div class="segmented" data-radio-group="daFuori">
                 <label class="choice-card">
                   <input type="radio" name="daFuori" value="No" />
                   <span class="choice-dot"></span>
-                  <span class="choice-text">No</span>
+                  <span class="choice-text" data-i18n="optNo">No</span>
                 </label>
                 <label class="choice-card">
                   <input type="radio" name="daFuori" value="Sì" />
                   <span class="choice-dot"></span>
-                  <span class="choice-text">Sì</span>
+                  <span class="choice-text" data-i18n="optYes">Sì</span>
                 </label>
               </div>
 
               <div class="conditional-box" id="logisticaBox">
                 <div class="field">
-                  <label class="field-label" for="daDove">Da dove arrivi? <span style="font-weight:400;color:var(--ink-muted)">(facoltativo)</span></label>
-                  <input type="text" id="daDove" name="daDove" placeholder="Es. Cuneo, Milano, Zurigo..." />
+                  <label class="field-label" for="daDove"><span data-i18n="daDoveLabel">Da dove arrivi?</span> <span style="font-weight:400;color:var(--ink-muted)" data-i18n="optionalTag">(facoltativo)</span></label>
+                  <input type="text" id="daDove" name="daDove" placeholder="Es. Cuneo, Milano, Zurigo..." data-i18n-placeholder="daDovePh" />
                 </div>
 
                 <div class="field">
-                  <span class="field-label">Con che mezzo di trasporto pensi di arrivare? <span style="font-weight:400;color:var(--ink-muted)">(facoltativo)</span></span>
+                  <span class="field-label"><span data-i18n="mezzoLabel">Con che mezzo di trasporto pensi di arrivare?</span> <span style="font-weight:400;color:var(--ink-muted)" data-i18n="optionalTag">(facoltativo)</span></span>
                   <div class="chip-grid" data-radio-group="mezzo">
-                    <label class="chip"><input type="radio" name="mezzo" value="Auto" />Auto</label>
-                    <label class="chip"><input type="radio" name="mezzo" value="Treno" />Treno</label>
-                    <label class="chip"><input type="radio" name="mezzo" value="Aereo" />Aereo</label>
-                    <label class="chip"><input type="radio" name="mezzo" value="Non so ancora" />Non so ancora</label>
+                    <label class="chip"><input type="radio" name="mezzo" value="Auto" /><span data-i18n="mezzoAuto">Auto</span></label>
+                    <label class="chip"><input type="radio" name="mezzo" value="Treno" /><span data-i18n="mezzoTreno">Treno</span></label>
+                    <label class="chip"><input type="radio" name="mezzo" value="Aereo" /><span data-i18n="mezzoAereo">Aereo</span></label>
+                    <label class="chip"><input type="radio" name="mezzo" value="Non so ancora" /><span data-i18n="optUnsure">Non so ancora</span></label>
                   </div>
                 </div>
 
                 <div class="field">
-                  <span class="field-label">Avrai una macchina a disposizione sul posto? <span style="font-weight:400;color:var(--ink-muted)">(facoltativo)</span></span>
+                  <span class="field-label"><span data-i18n="autoLabel">Avrai una macchina a disposizione sul posto?</span> <span style="font-weight:400;color:var(--ink-muted)" data-i18n="optionalTag">(facoltativo)</span></span>
                   <div class="chip-grid" data-radio-group="autoDisponibile">
-                    <label class="chip"><input type="radio" name="autoDisponibile" value="Sì" />Sì</label>
-                    <label class="chip"><input type="radio" name="autoDisponibile" value="No" />No</label>
-                    <label class="chip"><input type="radio" name="autoDisponibile" value="Non so ancora" />Non so ancora</label>
+                    <label class="chip"><input type="radio" name="autoDisponibile" value="Sì" /><span data-i18n="optYes">Sì</span></label>
+                    <label class="chip"><input type="radio" name="autoDisponibile" value="No" /><span data-i18n="optNo">No</span></label>
+                    <label class="chip"><input type="radio" name="autoDisponibile" value="Non so ancora" /><span data-i18n="optUnsure">Non so ancora</span></label>
                   </div>
                 </div>
               </div>
@@ -1193,18 +1236,18 @@
                PASSO 4: Contatti
                ======================================================= -->
           <div class="step" data-step="4">
-            <h3 class="step-heading">Contatti</h3>
-            <p class="step-desc">Come possiamo contattarvi per aggiornamenti e dettagli sul matrimonio.</p>
+            <h3 class="step-heading" data-i18n="s4Heading">Contatti</h3>
+            <p class="step-desc" data-i18n="s4Desc">Come possiamo contattarvi per aggiornamenti e dettagli sul matrimonio.</p>
 
             <div class="field">
-              <label class="field-label" for="email">Indirizzo Email <span class="req">*</span></label>
-              <span class="field-hint">La useremo solo per eventuali aggiornamenti e dettagli sul matrimonio</span>
-              <input type="email" id="email" name="email" placeholder="Es. marco.rossi@email.it" autocomplete="email" required />
+              <label class="field-label" for="email"><span data-i18n="emailLabel">Indirizzo Email</span> <span class="req">*</span></label>
+              <span class="field-hint" data-i18n="emailHint">La useremo solo per eventuali aggiornamenti e dettagli sul matrimonio</span>
+              <input type="email" id="email" name="email" placeholder="Es. marco.rossi@email.it" data-i18n-placeholder="emailPh" autocomplete="email" required />
             </div>
 
             <div class="field">
-              <label class="field-label" for="messaggio">Un messaggio o una canzone per scendere in pista (facoltativo)</label>
-              <textarea id="messaggio" name="messaggio" rows="3" placeholder="Lasciaci un pensiero, una domanda o il brano che ti farà ballare..."></textarea>
+              <label class="field-label" for="messaggio" data-i18n="msgLabel">Un messaggio o una canzone per scendere in pista (facoltativo)</label>
+              <textarea id="messaggio" name="messaggio" rows="3" placeholder="Lasciaci un pensiero, una domanda o il brano che ti farà ballare..." data-i18n-placeholder="msgPh"></textarea>
             </div>
           </div>
 
@@ -1212,12 +1255,12 @@
                PASSO 5 (ramo alternativo): Per chi sa già di non poter venire
                ======================================================= -->
           <div class="step" data-step="5">
-            <h3 class="step-heading">Ci dispiacerà non avervi con noi!</h3>
-            <p class="step-desc">Grazie mille per avercelo fatto sapere subito. Se vi fa piacere lasciarci un saluto, potete scriverlo qui sotto.</p>
+            <h3 class="step-heading" data-i18n="s5Heading">Ci dispiacerà non avervi con noi!</h3>
+            <p class="step-desc" data-i18n="s5Desc">Grazie mille per avercelo fatto sapere subito. Se vi fa piacere lasciarci un saluto, potete scriverlo qui sotto.</p>
 
             <div class="field">
-              <label class="field-label" for="messaggioAssenti">Un saluto per Elena &amp; Gigi (facoltativo)</label>
-              <textarea id="messaggioAssenti" name="messaggioAssenti" rows="4" placeholder="Scrivici un pensiero..."></textarea>
+              <label class="field-label" for="messaggioAssenti" data-i18n="msgAbsentLabel">Un saluto per Elena &amp; Gigi (facoltativo)</label>
+              <textarea id="messaggioAssenti" name="messaggioAssenti" rows="4" placeholder="Scrivici un pensiero..." data-i18n-placeholder="msgAbsentPh"></textarea>
             </div>
           </div>
 
@@ -1226,13 +1269,13 @@
 
           <!-- Bottoni -->
           <div class="actions" id="formActions">
-            <button type="button" class="btn btn-secondary" id="prevBtn" style="visibility:hidden">
+            <button type="button" class="btn btn-secondary" id="prevBtn" style="visibility:hidden" data-i18n="btnPrev">
               &larr; Indietro
             </button>
-            <button type="button" class="btn btn-primary" id="nextBtn">
+            <button type="button" class="btn btn-primary" id="nextBtn" data-i18n="btnNext">
               Avanti &rarr;
             </button>
-            <button type="submit" class="btn btn-sage" id="submitBtn" style="display:none">
+            <button type="submit" class="btn btn-sage" id="submitBtn" style="display:none" data-i18n="btnSubmit">
               Invia risposta
             </button>
           </div>
@@ -1259,16 +1302,16 @@
           <div class="success-actions">
             <button type="button" class="btn btn-primary" id="downloadIcsBtn" style="margin-left:0">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-              Salva la data in Calendario
+              <span data-i18n="btnCal">Salva la data in Calendario</span>
             </button>
-            <button type="button" class="btn btn-secondary" id="resetBtn">
+            <button type="button" class="btn btn-secondary" id="resetBtn" data-i18n="btnReset">
               Compila un altro modulo
             </button>
           </div>
         </div>
       </div>
 
-      <div class="card-footer">
+      <div class="card-footer" data-i18n="cardFooter">
         Elena &amp; Gigi &bull; 28 Agosto 2027
       </div>
     </section>
@@ -1282,6 +1325,277 @@
     // Finché è vuoto, il modulo funziona in modalità anteprima locale.
     // =========================================================================
     const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby-4KnpBNFO_rcNtCrbBYOXQNi93OpAc7b5ptkhbn9KNxpeR4uSdS1MiGzkxEd16eCl/exec';
+
+    // =========================================================================
+    // SELETTORE LINGUA IT / EN
+    // Nota: i valori (value="...") inviati a Google Sheets restano in italiano
+    // così la Dashboard live aggrega correttamente ospiti italiani e stranieri.
+    // =========================================================================
+    const I18N = {
+      it: {
+        pageTitle: 'Save the Date — Elena & Gigi | 28 Agosto 2027',
+        dateShort: '28 Agosto 2027',
+        heroCta: 'Compila il Save the Date',
+        cardKicker: 'Ci sposiamo • 28 Agosto 2027',
+        cardTitle: 'Festeggia con noi!',
+        cardSubtitle: 'Questo è un primo Save the Date per iniziare a organizzarci. <strong>Ti chiediamo di rispondere il prima possibile.</strong>',
+        ceremonyLabel: 'Cerimonia',
+        ceremonyPlace: 'Chiesa di Rocca Canavese (TO)',
+        ceremonyTime: 'Ore 16:00',
+        receptionLabel: 'Festa & Ricevimento',
+        receptionTime: 'Indicativamente dalle 17:30',
+        familyNote: 'Compila <strong>un solo modulo per coppia o nucleo familiare</strong>.',
+        s1Heading: 'Iniziamo da te',
+        s1Desc: 'È solo una prima indicazione per aiutarci a organizzare al meglio, non ancora la conferma definitiva.',
+        nomeLabel: 'Nome e Cognome',
+        nomeHint: 'Chi sta compilando il modulo per la coppia o la famiglia',
+        nomePh: 'Es. Marco Rossi',
+        presenzaLabel: 'Pensi di riuscire a festeggiare con noi il 28 agosto 2027?',
+        presenzaYes: 'Sì, salvo imprevisti ci saremo!',
+        presenzaMaybe: 'Non lo sappiamo ancora con certezza, vi faremo sapere presto',
+        presenzaNo: 'Purtroppo sappiamo già che non potremo esserci',
+        s2Heading: 'Il tuo nucleo familiare',
+        s2Desc: 'Raccontaci chi farà parte del tuo gruppo, così iniziamo a stimare i posti.',
+        totaleLabel: 'Quante persone in totale sarete (incluso te)?',
+        altriAdultiLabel: 'Nomi e cognomi degli altri adulti del nucleo',
+        altriAdultiHint: 'Es. Giulia Bianchi',
+        altriAdultiPh: 'Scrivi qui i nomi degli altri adulti...',
+        bambiniLabel: 'Ci saranno bambini nel tuo nucleo familiare?',
+        optNo: 'No',
+        optYes: 'Sì',
+        optUnsure: 'Non so ancora',
+        dettagliBambiniLabel: 'Nome ed età di ciascun bambino',
+        dettagliBambiniHint: 'Specifica anche se è necessario il seggiolone (es. "Sofia, 4 anni; Luca, 1 anno — serve seggiolone")',
+        dettagliBambiniPh: 'Indica nome, età ed eventuale necessità di seggiolone...',
+        s3Heading: 'Alimentazione e Logistica',
+        s3Desc: 'Qualche informazione pratica su esigenze alimentari e spostamenti.',
+        allergieLabel: 'Esigenze alimentari o intolleranze',
+        allergieHint: 'Puoi selezionare più opzioni (eventuali allergie specifiche in "Altro")',
+        allNessuna: 'Nessuna',
+        allCeliachia: 'Celiachia / Senza glutine',
+        allLattosio: 'Intolleranza al lattosio',
+        allVeg: 'Vegetariano',
+        allVegan: 'Vegano',
+        allAltro: 'Altro',
+        dettagliAllergieLabel: 'Dettagli su esigenze alimentari o allergie',
+        dettagliAllergieHint: 'Specifica a chi si riferisce (es. "Marco: celiaco, Giulia: allergia alle noci")',
+        dettagliAllergiePh: 'Scrivi qui i dettagli...',
+        daFuoriLabel: 'Arrivi da più di 2 ore di distanza da Barbania (TO)?',
+        daFuoriHint: 'Ci aiuta a capire chi potrebbe aver bisogno di supporto per gli spostamenti',
+        daDoveLabel: 'Da dove arrivi?',
+        optionalTag: '(facoltativo)',
+        daDovePh: 'Es. Cuneo, Milano, Zurigo...',
+        mezzoLabel: 'Con che mezzo di trasporto pensi di arrivare?',
+        mezzoAuto: 'Auto',
+        mezzoTreno: 'Treno',
+        mezzoAereo: 'Aereo',
+        autoLabel: 'Avrai una macchina a disposizione sul posto?',
+        s4Heading: 'Contatti',
+        s4Desc: 'Come possiamo contattarvi per aggiornamenti e dettagli sul matrimonio.',
+        emailLabel: 'Indirizzo Email',
+        emailHint: 'La useremo solo per eventuali aggiornamenti e dettagli sul matrimonio',
+        emailPh: 'Es. marco.rossi@email.it',
+        msgLabel: 'Un messaggio o una canzone per scendere in pista (facoltativo)',
+        msgPh: 'Lasciaci un pensiero, una domanda o il brano che ti farà ballare...',
+        s5Heading: 'Ci dispiacerà non avervi con noi!',
+        s5Desc: 'Grazie mille per avercelo fatto sapere subito. Se vi fa piacere lasciarci un saluto, potete scriverlo qui sotto.',
+        msgAbsentLabel: 'Un saluto per Elena & Gigi (facoltativo)',
+        msgAbsentPh: 'Scrivici un pensiero...',
+        btnPrev: '← Indietro',
+        btnNext: 'Avanti →',
+        btnSubmit: 'Invia risposta',
+        btnSending: 'Invio in corso...',
+        btnCal: 'Salva la data in Calendario',
+        btnReset: 'Compila un altro modulo',
+        cardFooter: 'Elena & Gigi • 28 Agosto 2027',
+        stepOf: (cur, tot) => `Passo ${cur} di ${tot}`,
+        stepNames: {
+          1: 'Presenza indicativa',
+          2: 'Nucleo familiare',
+          3: 'Alimentazione & Logistica',
+          4: 'Contatti',
+          5: 'Un saluto per noi'
+        },
+        errNome: 'Inserisci per favore il tuo Nome e Cognome.',
+        errPresenza: 'Seleziona una delle opzioni di partecipazione per continuare.',
+        errTotale: 'Seleziona quante persone sarete in totale nel tuo nucleo.',
+        errBambini: 'Indica se ci saranno bambini nel tuo nucleo familiare.',
+        errAllergie: 'Seleziona "Nessuna" oppure le eventuali esigenze alimentari.',
+        errDaFuori: 'Indica se arrivi da più di 2 ore di distanza da Barbania.',
+        errEmail: 'Inserisci un indirizzo email valido per gli aggiornamenti.',
+        errSubmit: 'Ops, si è verificato un problema nell\'invio. Riprova tra un attimo.',
+        successTitleAbsent: (fn) => `Grazie per avercelo detto, ${fn}`,
+        successTitleAttend: (fn) => `Grazie mille, ${fn}!`,
+        successTextAbsent: 'Ci dispiacerà non avervi con noi, ma grazie di cuore per il pensiero. A presto!',
+        successTextAttend: 'Abbiamo registrato le vostre informazioni. Non vediamo l\'ora di festeggiare insieme il 28 agosto 2027!',
+        sumName: 'Nome',
+        sumAttendance: 'Partecipazione',
+        sumTotal: 'Totale persone',
+        sumKids: 'Bambini',
+        sumDiet: 'Alimentazione',
+        sumFar: 'Distanza > 2 ore',
+        sumFrom: 'Da dove arrivi',
+        sumTransport: 'Mezzo',
+        sumCar: 'Auto sul posto',
+        sumEmail: 'Email',
+        icsSummary: 'Matrimonio Elena & Gigi',
+        icsDesc: 'Cerimonia ore 16:00 presso la Chiesa di Rocca Canavese (TO). Festa e ricevimento indicativamente dalle 17:30 presso Cascina Margherita a Barbania (TO).',
+        icsFile: 'Matrimonio-Elena-e-Gigi-28-Agosto-2027.ics',
+        valMap: {}
+      },
+      en: {
+        pageTitle: 'Save the Date — Elena & Gigi | August 28, 2027',
+        dateShort: 'August 28, 2027',
+        heroCta: 'Fill out the Save the Date',
+        cardKicker: 'We\'re getting married • August 28, 2027',
+        cardTitle: 'Celebrate with us!',
+        cardSubtitle: 'This is an early Save the Date to help us start planning. <strong>Please reply as soon as you can.</strong>',
+        ceremonyLabel: 'Ceremony',
+        ceremonyPlace: 'Church of Rocca Canavese (Turin)',
+        ceremonyTime: '4:00 PM',
+        receptionLabel: 'Party & Reception',
+        receptionTime: 'Approx. from 5:30 PM',
+        familyNote: 'Please fill out <strong>just one form per couple or household</strong>.',
+        s1Heading: 'Let\'s start with you',
+        s1Desc: 'This is just an initial heads-up to help us plan — not your final RSVP yet.',
+        nomeLabel: 'Full Name',
+        nomeHint: 'The person filling out the form for the couple or family',
+        nomePh: 'e.g. Marco Rossi',
+        presenzaLabel: 'Do you think you\'ll be able to celebrate with us on August 28, 2027?',
+        presenzaYes: 'Yes, barring any surprises we\'ll be there!',
+        presenzaMaybe: 'We\'re not sure yet, we\'ll let you know soon',
+        presenzaNo: 'Unfortunately we already know we won\'t be able to make it',
+        s2Heading: 'Your party',
+        s2Desc: 'Tell us who will be in your group so we can start estimating seats.',
+        totaleLabel: 'How many people in total will be attending (including you)?',
+        altriAdultiLabel: 'Full names of the other adults in your party',
+        altriAdultiHint: 'e.g. Giulia Bianchi',
+        altriAdultiPh: 'Write the names of the other adults here...',
+        bambiniLabel: 'Will there be any children in your party?',
+        optNo: 'No',
+        optYes: 'Yes',
+        optUnsure: 'Not sure yet',
+        dettagliBambiniLabel: 'Name and age of each child',
+        dettagliBambiniHint: 'Please also note if a high chair is needed (e.g. "Sofia, 4; Luca, 1 — needs high chair")',
+        dettagliBambiniPh: 'Enter name, age, and whether a high chair is needed...',
+        s3Heading: 'Dietary & Travel',
+        s3Desc: 'A few practical details on food requirements and travel.',
+        allergieLabel: 'Dietary requirements or intolerances',
+        allergieHint: 'You can select multiple options (list any specific allergies under "Other")',
+        allNessuna: 'None',
+        allCeliachia: 'Celiac / Gluten-free',
+        allLattosio: 'Lactose intolerant',
+        allVeg: 'Vegetarian',
+        allVegan: 'Vegan',
+        allAltro: 'Other',
+        dettagliAllergieLabel: 'Details on dietary needs or allergies',
+        dettagliAllergieHint: 'Please specify who it applies to (e.g. "Marco: gluten-free, Giulia: nut allergy")',
+        dettagliAllergiePh: 'Write the details here...',
+        daFuoriLabel: 'Are you traveling from more than 2 hours away from Barbania (Turin)?',
+        daFuoriHint: 'Helps us understand who might need support with local transport',
+        daDoveLabel: 'Where are you traveling from?',
+        optionalTag: '(optional)',
+        daDovePh: 'e.g. London, Zurich, Milan...',
+        mezzoLabel: 'How do you expect to travel?',
+        mezzoAuto: 'Car',
+        mezzoTreno: 'Train',
+        mezzoAereo: 'Plane',
+        autoLabel: 'Will you have a car available locally?',
+        s4Heading: 'Contact details',
+        s4Desc: 'How we can reach you with wedding updates and details.',
+        emailLabel: 'Email Address',
+        emailHint: 'We will only use it for wedding updates and details',
+        emailPh: 'e.g. marco.rossi@email.com',
+        msgLabel: 'A message or a song to get you on the dance floor (optional)',
+        msgPh: 'Leave us a note, a question, or the song that will make you dance...',
+        s5Heading: 'We\'ll miss having you with us!',
+        s5Desc: 'Thank you so much for letting us know right away. If you\'d like to leave us a note, feel free to write it below.',
+        msgAbsentLabel: 'A note for Elena & Gigi (optional)',
+        msgAbsentPh: 'Write us a message...',
+        btnPrev: '← Back',
+        btnNext: 'Next →',
+        btnSubmit: 'Submit response',
+        btnSending: 'Sending...',
+        btnCal: 'Save the date to Calendar',
+        btnReset: 'Fill out another form',
+        cardFooter: 'Elena & Gigi • August 28, 2027',
+        stepOf: (cur, tot) => `Step ${cur} of ${tot}`,
+        stepNames: {
+          1: 'Early attendance',
+          2: 'Your party',
+          3: 'Dietary & Travel',
+          4: 'Contact details',
+          5: 'A note for us'
+        },
+        errNome: 'Please enter your Full Name.',
+        errPresenza: 'Please select one of the attendance options to continue.',
+        errTotale: 'Please select how many people will be in your party.',
+        errBambini: 'Please indicate whether there will be children in your party.',
+        errAllergie: 'Please select "None" or any applicable dietary requirements.',
+        errDaFuori: 'Please indicate if you are traveling from more than 2 hours away.',
+        errEmail: 'Please enter a valid email address for updates.',
+        errSubmit: 'Oops, something went wrong while sending. Please try again in a moment.',
+        successTitleAbsent: (fn) => `Thank you for letting us know, ${fn}`,
+        successTitleAttend: (fn) => `Thank you so much, ${fn}!`,
+        successTextAbsent: 'We\'ll be sorry not to have you there, but thank you for your message. See you soon!',
+        successTextAttend: 'We\'ve recorded your details. We can\'t wait to celebrate together on August 28, 2027!',
+        sumName: 'Name',
+        sumAttendance: 'Attendance',
+        sumTotal: 'Total guests',
+        sumKids: 'Children',
+        sumDiet: 'Dietary needs',
+        sumFar: 'Distance > 2 hours',
+        sumFrom: 'Traveling from',
+        sumTransport: 'Transport',
+        sumCar: 'Car locally',
+        sumEmail: 'Email',
+        icsSummary: 'Elena & Gigi Wedding',
+        icsDesc: 'Ceremony at 4:00 PM at the Church of Rocca Canavese (Turin, Italy). Reception approx. from 5:30 PM at Cascina Margherita, Barbania (Turin, Italy).',
+        icsFile: 'Elena-and-Gigi-Wedding-August-28-2027.ics',
+        valMap: {
+          'Sì, salvo imprevisti ci saremo!': 'Yes, barring any surprises we\'ll be there!',
+          'Non lo sappiamo ancora con certezza, vi faremo sapere presto': 'We\'re not sure yet, we\'ll let you know soon',
+          'Purtroppo sappiamo già che non potremo esserci': 'Unfortunately we already know we won\'t be able to make it',
+          'Sì': 'Yes',
+          'No': 'No',
+          'Non so ancora': 'Not sure yet',
+          'Nessuna': 'None',
+          'Celiachia / Senza glutine': 'Celiac / Gluten-free',
+          'Intolleranza al lattosio': 'Lactose intolerant',
+          'Vegetariano': 'Vegetarian',
+          'Vegano': 'Vegan',
+          'Altro': 'Other',
+          'Auto': 'Car',
+          'Treno': 'Train',
+          'Aereo': 'Plane'
+        }
+      }
+    };
+
+    let currentLang = 'it';
+    let lastSubmittedPayload = null;
+
+    function t(key) {
+      return I18N[currentLang][key];
+    }
+
+    function translateStoredValue(val) {
+      if (!val || currentLang === 'it') return val;
+      const map = I18N.en.valMap;
+      if (map[val]) return map[val];
+      return val.split(', ').map((part) => map[part] || part).join(', ');
+    }
+
+    function detectInitialLang() {
+      const params = new URLSearchParams(window.location.search);
+      const fromUrl = params.get('lang');
+      if (fromUrl === 'en' || fromUrl === 'it') return fromUrl;
+      try {
+        const saved = localStorage.getItem('elenaGigiLang');
+        if (saved === 'en' || saved === 'it') return saved;
+      } catch (_) {}
+      return 'it';
+    }
 
     const form = document.getElementById('saveTheDateForm');
     const steps = Array.from(document.querySelectorAll('.step'));
@@ -1297,13 +1611,53 @@
 
     let currentStep = 1;
 
-    const STEP_NAMES = {
-      1: 'Presenza indicativa',
-      2: 'Nucleo familiare',
-      3: 'Alimentazione & Logistica',
-      4: 'Contatti',
-      5: 'Un saluto per noi'
-    };
+    function applyLanguage(lang, updateUrl) {
+      currentLang = lang === 'en' ? 'en' : 'it';
+      const dict = I18N[currentLang];
+      document.documentElement.lang = currentLang;
+      document.title = dict.pageTitle;
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.dataset.i18n;
+        if (typeof dict[key] === 'string') el.textContent = dict[key];
+      });
+
+      document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+        const key = el.dataset.i18nHtml;
+        if (typeof dict[key] === 'string') el.innerHTML = dict[key];
+      });
+
+      document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+        const key = el.dataset.i18nPlaceholder;
+        if (typeof dict[key] === 'string') el.placeholder = dict[key];
+      });
+
+      document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
+        const active = btn.dataset.langBtn === currentLang;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+
+      try {
+        localStorage.setItem('elenaGigiLang', currentLang);
+      } catch (_) {}
+
+      if (updateUrl && window.history && window.history.replaceState) {
+        const url = new URL(window.location.href);
+        if (currentLang === 'en') url.searchParams.set('lang', 'en');
+        else url.searchParams.delete('lang');
+        window.history.replaceState({}, '', url.toString());
+      }
+
+      updateStepUI();
+      if (lastSubmittedPayload && successView.classList.contains('visible')) {
+        renderSummary(lastSubmittedPayload);
+      }
+    }
+
+    document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
+      btn.addEventListener('click', () => applyLanguage(btn.dataset.langBtn, true));
+    });
 
     function isAbsentChoice() {
       const checked = form.querySelector('input[name="presenza"]:checked');
@@ -1330,8 +1684,8 @@
       const totalSteps = absent ? 2 : 4;
       const visualIndex = currentStep === 5 ? 2 : currentStep;
 
-      stepLabel.textContent = `Passo ${visualIndex} di ${totalSteps}`;
-      stepSectionName.textContent = STEP_NAMES[currentStep] || '';
+      stepLabel.textContent = I18N[currentLang].stepOf(visualIndex, totalSteps);
+      stepSectionName.textContent = I18N[currentLang].stepNames[currentStep] || '';
       progressFill.style.width = `${(visualIndex / totalSteps) * 100}%`;
 
       prevBtn.style.visibility = currentStep === 1 ? 'hidden' : 'visible';
@@ -1346,23 +1700,23 @@
 
       if (stepNum === 1) {
         if (!form.nome.value.trim()) {
-          showError('Inserisci per favore il tuo Nome e Cognome.');
+          showError(t('errNome'));
           form.nome.focus();
           return false;
         }
         if (!form.querySelector('input[name="presenza"]:checked')) {
-          showError('Seleziona una delle opzioni di partecipazione per continuare.');
+          showError(t('errPresenza'));
           return false;
         }
       }
 
       if (stepNum === 2) {
         if (!form.querySelector('input[name="totalePersone"]:checked')) {
-          showError('Seleziona quante persone sarete in totale nel tuo nucleo.');
+          showError(t('errTotale'));
           return false;
         }
         if (!form.querySelector('input[name="bambini"]:checked')) {
-          showError('Indica se ci saranno bambini nel tuo nucleo familiare.');
+          showError(t('errBambini'));
           return false;
         }
       }
@@ -1370,11 +1724,11 @@
       if (stepNum === 3) {
         const allergie = form.querySelectorAll('input[name="allergie"]:checked');
         if (allergie.length === 0) {
-          showError('Seleziona "Nessuna" oppure le eventuali esigenze alimentari.');
+          showError(t('errAllergie'));
           return false;
         }
         if (!form.querySelector('input[name="daFuori"]:checked')) {
-          showError('Indica se arrivi da più di 2 ore di distanza da Barbania.');
+          showError(t('errDaFuori'));
           return false;
         }
       }
@@ -1382,7 +1736,7 @@
       if (stepNum === 4) {
         const emailVal = form.email.value.trim();
         if (!emailVal || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
-          showError('Inserisci un indirizzo email valido per gli aggiornamenti.');
+          showError(t('errEmail'));
           form.email.focus();
           return false;
         }
@@ -1484,37 +1838,38 @@
     }
 
     function renderSummary(data) {
-      const absent = isAbsentChoice();
+      const absent = data.presenza.startsWith('Purtroppo');
       const firstName = data.nome.split(/\s+/)[0] || data.nome;
 
       document.getElementById('successTitle').textContent = absent
-        ? `Grazie per avercelo detto, ${firstName}`
-        : `Grazie mille, ${firstName}!`;
+        ? I18N[currentLang].successTitleAbsent(firstName)
+        : I18N[currentLang].successTitleAttend(firstName);
 
       document.getElementById('successText').textContent = absent
-        ? 'Ci dispiacerà non avervi con noi, ma grazie di cuore per il pensiero. A presto!'
-        : 'Abbiamo registrato le vostre informazioni. Non vediamo l\'ora di festeggiare insieme il 28 agosto 2027!';
+        ? t('successTextAbsent')
+        : t('successTextAttend');
 
       document.getElementById('downloadIcsBtn').style.display = absent ? 'none' : 'inline-flex';
 
       const rows = [
-        ['Nome', data.nome],
-        ['Partecipazione', data.presenza]
+        [t('sumName'), data.nome],
+        [t('sumAttendance'), translateStoredValue(data.presenza)]
       ];
       if (!absent) {
-        rows.push(['Totale persone', data.totalePersone]);
-        if (data.bambini === 'Sì') rows.push(['Bambini', data.dettagliBambini || 'Sì']);
-        rows.push(['Alimentazione', data.dettagliAllergie ? `${data.allergie} (${data.dettagliAllergie})` : data.allergie]);
-        rows.push(['Distanza > 2 ore', data.daFuori]);
-        if (data.daDove) rows.push(['Da dove arrivi', data.daDove]);
-        if (data.mezzo) rows.push(['Mezzo', data.mezzo]);
-        if (data.autoDisponibile) rows.push(['Auto sul posto', data.autoDisponibile]);
-        rows.push(['Email', data.email]);
+        rows.push([t('sumTotal'), data.totalePersone]);
+        if (data.bambini === 'Sì') rows.push([t('sumKids'), data.dettagliBambini || translateStoredValue('Sì')]);
+        const dietDisplay = translateStoredValue(data.allergie);
+        rows.push([t('sumDiet'), data.dettagliAllergie ? `${dietDisplay} (${data.dettagliAllergie})` : dietDisplay]);
+        rows.push([t('sumFar'), translateStoredValue(data.daFuori)]);
+        if (data.daDove) rows.push([t('sumFrom'), data.daDove]);
+        if (data.mezzo) rows.push([t('sumTransport'), translateStoredValue(data.mezzo)]);
+        if (data.autoDisponibile) rows.push([t('sumCar'), translateStoredValue(data.autoDisponibile)]);
+        rows.push([t('sumEmail'), data.email]);
       }
 
       const summaryBox = document.getElementById('summaryBox');
       summaryBox.innerHTML = rows
-        .map(([k, v]) => `<div class="summary-row"><span class="summary-key">${k}</span><span class="summary-val">${escapeHtml(v)}</span></div>`)
+        .map(([k, v]) => `<div class="summary-row"><span class="summary-key">${escapeHtml(k)}</span><span class="summary-val">${escapeHtml(v)}</span></div>`)
         .join('');
     }
 
@@ -1532,7 +1887,7 @@
 
       const payload = collectPayload();
       submitBtn.disabled = true;
-      submitBtn.textContent = 'Invio in corso...';
+      submitBtn.textContent = t('btnSending');
 
       try {
         if (APPS_SCRIPT_URL) {
@@ -1549,6 +1904,7 @@
           await new Promise((r) => setTimeout(r, 450));
         }
 
+        lastSubmittedPayload = payload;
         renderSummary(payload);
         form.style.display = 'none';
         progressWrap.style.display = 'none';
@@ -1556,10 +1912,10 @@
         document.getElementById('previewPill').classList.toggle('visible', !APPS_SCRIPT_URL);
         document.querySelector('.form-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
       } catch (err) {
-        showError('Ops, si è verificato un problema nell\'invio. Riprova tra un attimo.');
+        showError(t('errSubmit'));
       } finally {
         submitBtn.disabled = false;
-        submitBtn.textContent = 'Invia risposta';
+        submitBtn.textContent = t('btnSubmit');
       }
     });
 
@@ -1574,9 +1930,9 @@
         'DTSTAMP:20261204T120000Z',
         'DTSTART;TZID=Europe/Rome:20270828T160000',
         'DTEND;TZID=Europe/Rome:20270829T010000',
-        'SUMMARY:Matrimonio Elena & Gigi',
+        `SUMMARY:${t('icsSummary')}`,
         'LOCATION:Chiesa di Rocca Canavese (TO) / Cascina Margherita, Barbania (TO)',
-        'DESCRIPTION:Cerimonia ore 16:00 presso la Chiesa di Rocca Canavese (TO). Festa e ricevimento indicativamente dalle 17:30 presso Cascina Margherita a Barbania (TO).',
+        `DESCRIPTION:${t('icsDesc')}`,
         'END:VEVENT',
         'END:VCALENDAR'
       ].join('\r\n');
@@ -1585,7 +1941,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'Matrimonio-Elena-e-Gigi-28-Agosto-2027.ics';
+      a.download = t('icsFile');
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -1594,6 +1950,7 @@
 
     document.getElementById('resetBtn').addEventListener('click', () => {
       form.reset();
+      lastSubmittedPayload = null;
       document.querySelectorAll('.selected').forEach((el) => el.classList.remove('selected'));
       document.querySelectorAll('.conditional-box').forEach((el) => el.classList.remove('visible'));
       currentStep = 1;
@@ -1603,7 +1960,7 @@
       updateStepUI();
     });
 
-    updateStepUI();
+    applyLanguage(detectInitialLang(), false);
   </script>
 </body>
 </html>
